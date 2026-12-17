@@ -432,6 +432,28 @@
             font-size: 0.9rem;
         }
         .product-features li i { color: var(--success); }
+        /* Liggend kader over de volle breedte, zodat Progressive Web Apps niet alleen op een rij staat.
+           Op mobiel (tot en met 768px) blijft het een gewoon staand kader. */
+        @media (min-width: 769px) {
+            .product-card.product-pwa {
+                grid-column: 1 / -1;
+                display: grid;
+                grid-template-columns: 50px minmax(0, 2fr) minmax(0, 3fr);
+                grid-template-rows: auto 1fr;
+                column-gap: 25px;
+            }
+            .product-card.product-pwa .product-icon { grid-row: 1 / -1; margin-bottom: 0; }
+            .product-card.product-pwa h3 { grid-column: 2; }
+            .product-card.product-pwa p { grid-column: 2; min-height: 0; margin-bottom: 0; }
+            .product-card.product-pwa .product-features {
+                grid-column: 3;
+                grid-row: 1 / -1;
+                display: grid;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                column-gap: 25px;
+                align-content: center;
+            }
+        }
 
         .documentation-banner {
             margin-top: 50px;
