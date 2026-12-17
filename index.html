@@ -459,38 +459,6 @@
         .doc-items span { display: flex; align-items: center; gap: 8px; color: var(--text-muted); font-size: 0.95rem; }
         .doc-items span i { color: var(--success); }
 
-        .demo-container {
-            background: var(--bg-white);
-            border: 1px solid var(--border);
-            border-radius: 16px;
-            overflow: hidden;
-        }
-        .demo-tabs { display: flex; border-bottom: 1px solid var(--border); }
-        .demo-tab {
-            flex: 1;
-            padding: 18px;
-            text-align: center;
-            background: none;
-            border: none;
-            font-size: 0.95rem;
-            font-weight: 500;
-            color: var(--text-muted);
-            cursor: pointer;
-            transition: all 0.2s;
-            border-bottom: 3px solid transparent;
-        }
-        .demo-tab:hover { background: var(--bg-light); }
-        .demo-tab.active { color: var(--primary); border-bottom-color: var(--primary); background: var(--bg-light); }
-        .demo-tab i { margin-right: 8px; }
-        .demo-content { padding: 0; }
-        .demo-panel { display: none; }
-        .demo-panel.active { display: block; }
-        .demo-iframe-container { position: relative; width: 100%; height: 900px; overflow: hidden; }
-        .demo-iframe {
-            width: 100%; height: 100%; border: none;
-            transform: scale(0.65); transform-origin: top left;
-            width: 153.85%; height: 153.85%;
-        }
 
         .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; }
         .contact-info h3 { font-size: 1.5rem; margin-bottom: 25px; color: var(--text-dark); }
@@ -711,7 +679,6 @@
             .products-grid-bottom { grid-template-columns: 1fr; }
             .comparison-header, .comparison-row { font-size: 0.85rem; }
             .logo { height: 60px; }
-            .demo-iframe-container { height: 500px; }
             .language-bar { justify-content: center; }
             .lang-btn { padding: 4px 6px; font-size: 0.8rem; }
         }
@@ -761,9 +728,6 @@
                 <li><a href="#beveiliging" data-nl="Beveiliging" data-en="Security" data-pap="Seguridat">Beveiliging</a></li>
                 <li><a href="#producten" data-nl="Producten" data-en="Products" data-pap="Produktonan">Producten</a></li>
                 <li><a href="suite.html" data-nl="Analysis Suite" data-en="Analysis Suite" data-pap="Analysis Suite">Analysis Suite</a></li>
-                <li><a href="#demo" data-nl="Demo" data-en="Demo" data-pap="Demo">Demo</a></li>
-                <li><a href="videodemo.html" data-nl="Video Demo" data-en="Video Demo" data-pap="Video Demo">Video Demo</a></li>
-                <li><a href="deepdive.html" data-nl="Deepdive" data-en="Deepdive" data-pap="Deepdive">Deepdive</a></li>
                 <li><a href="#faq" data-nl="FAQ" data-en="FAQ" data-pap="FAQ">FAQ</a></li>
                 <li><a href="team.html" data-nl="Team" data-en="Team" data-pap="Ekipo">Team</a></li>
                 <li><a href="#contact" data-nl="Contact" data-en="Contact" data-pap="Kontakto">Contact</a></li>
@@ -1184,45 +1148,6 @@
         </div>
     </section>
 
-    <section class="section-light" id="demo">
-        <div class="container">
-            <div class="section-header">
-                <h2 data-nl="Bekijk het in actie" data-en="See it in action" data-pap="Mira e den akshon">Bekijk het in actie</h2>
-                <p data-nl="Ervaar de werking van onze software in deze interactieve demo's." data-en="Experience how our software works in these interactive demos." data-pap="Eksperimentá e funshonamentu di nos software den e demo'nan interaktivo aki.">Ervaar de werking van onze software in deze interactieve demo's.</p>
-            </div>
-            <div class="demo-container">
-                <div class="demo-tabs">
-                    <button class="demo-tab active" data-demo="security"><i class="fas fa-shield-alt"></i> <span data-nl="Beveiliging" data-en="Security" data-pap="Seguridat">Beveiliging</span></button>
-                    <button class="demo-tab" data-demo="bibob"><i class="fas fa-balance-scale"></i> <span data-nl="BIBOB Analyse" data-en="BIBOB Analysis" data-pap="Análisis BIBOB">BIBOB Analyse</span></button>
-                    <button class="demo-tab" data-demo="analyst"><i class="fas fa-project-diagram"></i> Analyst Pro</button>
-                    <button class="demo-tab" data-demo="vergunning"><i class="fas fa-file-circle-check"></i> <span data-nl="Vergunning Intake" data-en="Permit Intake" data-pap="Intake di Pèrmit">Vergunning Intake</span></button>
-                </div>
-                <div class="demo-content">
-                    <div class="demo-panel active" id="demo-security">
-                        <div class="demo-iframe-container">
-                            <iframe src="demo-security.html" class="demo-iframe"></iframe>
-                        </div>
-                    </div>
-                    <div class="demo-panel" id="demo-bibob">
-                        <div class="demo-iframe-container">
-                            <iframe src="demo-bibob.html" class="demo-iframe"></iframe>
-                        </div>
-                    </div>
-                    <div class="demo-panel" id="demo-analyst">
-                        <div class="demo-iframe-container">
-                            <iframe src="demo-analyst.html" class="demo-iframe"></iframe>
-                        </div>
-                    </div>
-                    <div class="demo-panel" id="demo-vergunning">
-                        <div class="demo-iframe-container">
-                            <iframe src="demo-vergunning.html" class="demo-iframe"></iframe>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
     <section id="faq">
         <div class="container">
             <div class="section-header">
@@ -1472,17 +1397,6 @@
             regenerateDatePicker();
         }
 
-        // Demo tab click handlers
-        document.querySelectorAll('.demo-tab').forEach(function(tab) {
-            tab.addEventListener('click', function(e) {
-                var demo = this.getAttribute('data-demo');
-                document.querySelectorAll('.demo-tab').forEach(function(t) { t.classList.remove('active'); });
-                this.classList.add('active');
-                document.querySelectorAll('.demo-panel').forEach(function(panel) { panel.classList.remove('active'); });
-                document.getElementById('demo-' + demo).classList.add('active');
-            });
-        });
-        
         document.querySelectorAll('a[href^="#"]').forEach(function(anchor) {
             anchor.addEventListener('click', function(e) {
                 e.preventDefault();
