@@ -114,6 +114,8 @@
             flex-wrap: nowrap;
         }
         .nav-links a {
+            position: relative;
+            z-index: 0;
             text-decoration: none;
             color: var(--text-dark);
             font-weight: 500;
@@ -123,23 +125,27 @@
             border-bottom: 2px solid transparent;
             white-space: nowrap;
         }
-        .nav-links a:hover, .nav-links a.active {
+        .nav-links a:hover {
             color: var(--primary);
             border-bottom-color: var(--primary);
         }
-        .nav-links a.nav-suite {
-            background: linear-gradient(135deg, var(--primary) 0%, #1e5a87 100%);
-            color: white !important;
-            padding: 8px 16px;
+        /* Menupil: markeert het onderdeel waar de bezoeker zich bevindt.
+           Als pseudo-element, zodat het menu niet verspringt als de pil verhuist. */
+        .nav-links a::before {
+            content: '';
+            position: absolute;
+            inset: 0 -16px;
+            z-index: -1;
             border-radius: 20px;
-            border-bottom: none !important;
-            font-weight: 600;
-            transition: all 0.3s;
+            background: linear-gradient(135deg, var(--primary) 0%, #1e5a87 100%);
+            opacity: 0;
+            transition: opacity 0.2s;
         }
-        .nav-links a.nav-suite:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 4px 12px rgba(19, 125, 190, 0.4);
+        .nav-links a.active, .nav-links a.active:hover {
+            color: white;
+            border-bottom-color: transparent;
         }
+        .nav-links a.active::before { opacity: 1; }
         .nav-contact {
             font-size: 0.9rem;
             color: var(--text-muted);
@@ -738,10 +744,10 @@
                 <li><a href="#home" data-nl="Home" data-en="Home" data-pap="Kas">Home</a></li>
                 <li><a href="#beveiliging" data-nl="Beveiliging" data-en="Security" data-pap="Seguridat">Beveiliging</a></li>
                 <li><a href="#producten" data-nl="Producten" data-en="Products" data-pap="Produktonan">Producten</a></li>
-                <li><a href="suite.html" class="nav-suite" data-nl="Analysis Suite" data-en="Analysis Suite" data-pap="Analysis Suite">Analysis Suite</a></li>
+                <li><a href="suite.html" data-nl="Analysis Suite" data-en="Analysis Suite" data-pap="Analysis Suite">Analysis Suite</a></li>
                 <li><a href="#demo" data-nl="Demo" data-en="Demo" data-pap="Demo">Demo</a></li>
                 <li><a href="videodemo.html" data-nl="Video Demo" data-en="Video Demo" data-pap="Video Demo">Video Demo</a></li>
-                <li><a href="deepdive.html" class="active" data-nl="Deepdive" data-en="Deepdive" data-pap="Deepdive">Deepdive</a></li>
+                <li><a href="deepdive.html" class="active" aria-current="page" data-nl="Deepdive" data-en="Deepdive" data-pap="Deepdive">Deepdive</a></li>
                 <li><a href="#faq" data-nl="FAQ" data-en="FAQ" data-pap="FAQ">FAQ</a></li>
                 <li><a href="team.html" data-nl="Team" data-en="Team" data-pap="Ekipo">Team</a></li>
                 <li><a href="#contact" data-nl="Contact" data-en="Contact" data-pap="Kontakto">Contact</a></li>
